@@ -1,0 +1,160 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { site, services, photos } from '../data/site';
+---
+<BaseLayout>
+  <div class="page-progress" aria-hidden="true"><span id="scrollProgress"></span></div>
+
+  <header class="site-header" id="siteHeader">
+    <a class="brand" href="#top" aria-label="NITORA — nach oben">
+      <img src="/assets/nitora-mark.png" width="35" height="42" alt="" />
+      <span class="brand__name">NITORA<span class="brand__dot">.</span></span>
+    </a>
+    <nav class="desktop-nav" aria-label="Hauptnavigation">
+      <a href="#philosophie">Studio</a><a href="#leistungen">Leistungen</a><a href="#finish">The Finish</a><a href="#ablauf">Ablauf</a>
+    </nav>
+    <a class="header-contact" href="#kontakt"><span>PROJEKT ANFRAGEN</span><span class="arrow-north">↗</span></a>
+    <button id="menuToggle" class="menu-toggle" type="button" aria-label="Menü öffnen" aria-controls="mobileNav" aria-expanded="false">
+      <span></span><span></span>
+    </button>
+  </header>
+
+  <nav id="mobileNav" class="mobile-nav" aria-label="Mobile Navigation" inert>
+    <div class="mobile-nav__inner">
+      <p class="eyebrow muted">MENU / NITORA STUDIO</p>
+      <a href="#philosophie"><span>01</span>Das Studio</a>
+      <a href="#leistungen"><span>02</span>Leistungen</a>
+      <a href="#finish"><span>03</span>The Finish</a>
+      <a href="#ablauf"><span>04</span>Ablauf</a>
+      <a href="#kontakt"><span>05</span>Kontakt <span aria-hidden="true">↗</span></a>
+      <div class="mobile-nav__bottom">DETAILS MAKE THE DIFFERENCE. <span>© NITORA</span></div>
+    </div>
+  </nav>
+
+  <main>
+    <section class="hero" id="top" aria-labelledby="heroTitle">
+      <div class="hero__visual" id="heroVisual" aria-hidden="true">
+        <img class="hero__car hero__car--base" src={photos.hero} alt="" fetchpriority="high" decoding="async" />
+        <img class="hero__car hero__car--raw" src={photos.hero} alt="" decoding="async" />
+        <div class="hero__beam"></div>
+        <div class="hero__vignette"></div>
+      </div>
+      <div class="hero__topline" aria-hidden="true"><span>THE ART OF AUTOMOTIVE CARE</span><span>EST. FOR THE DETAILS</span></div>
+      <div class="hero__content">
+        <div class="hero__label"><span class="signal"></span><span>NITORA / DETAILING STUDIO</span></div>
+        <h1 id="heroTitle"><span class="hero__desktop">NICHT EINFACH</span><span class="hero__mobile">NICHT NUR</span><br/><span class="hero__title--outline">SAUBER.</span><br/><span class="hero__title--last">BESSER.</span></h1>
+        <div class="hero__bottom">
+          <p>Für Oberflächen, die mehr verdienen als eine schnelle Wäsche. <strong>Präzision bis ins letzte Detail.</strong></p>
+          <a class="round-cta" href="#leistungen" aria-label="Unsere Leistungen entdecken"><span class="round-cta__arrow">↗</span><span class="round-cta__ring">DISCOVER / NITORA /</span></a>
+        </div>
+      </div>
+      <div class="hero__footer" aria-hidden="true"><span>SCROLL TO EXPLORE <span class="scroll-line"></span></span><span class="hero__page">001 — 005</span><span>SHINE / DEFINED</span></div>
+    </section>
+
+    <section class="manifesto section-pad" id="philosophie">
+      <div class="section-marker reveal"><span class="marker-dot"></span> 01 / DIE PHILOSOPHIE <span class="marker-line"></span> NITORA STUDIO</div>
+      <div class="manifesto__grid">
+        <p class="manifesto__aside reveal">UNSER ANSPRUCH <span aria-hidden="true">↘</span><br/><span>NICHT MEHR.<br/>NICHT WENIGER.</span></p>
+        <div>
+          <h2 class="manifesto__headline reveal">MAN SIEHT<br/><span>EIN AUTO.</span><br/>WIR SEHEN<br/><em>MEHR.</em></h2>
+          <div class="manifesto__description reveal"><span class="manifesto__slash" aria-hidden="true">/</span><p>Manchmal ist es der Glanz. Manchmal die perfekte Linie einer Reflexion. Und manchmal einfach dieses Gefühl, wenn du wieder einsteigst. Wir lieben genau diesen Unterschied.</p></div>
+        </div>
+      </div>
+      <div class="manifesto__micro reveal"><span>THE OBSESSION IS IN THE DETAILS.</span><span>SCROLL DOWN ↓</span></div>
+    </section>
+
+    <section class="services section-pad" id="leistungen" aria-labelledby="servicesTitle">
+      <div class="section-marker reveal"><span class="marker-dot"></span> 02 / LEISTUNGEN <span class="marker-line"></span> BUILT AROUND YOUR CAR</div>
+      <div class="services__heading reveal"><div><p class="eyebrow">NOT JUST A WASH / A WHOLE NEW FEELING</p><h2 id="servicesTitle">DAS IST<br/><em>UNSER DING.</em></h2></div><p>Vier Bereiche. Ein Anspruch: ein Ergebnis, das sich richtig anfühlt. Individuell abgestimmt statt Schema F.</p></div>
+      <div class="services__grid">
+        {services.map((service) => (
+          <button class={`service ${service.className} reveal`} type="button" data-service={service.index} aria-label={`${service.name}: Details ansehen`}>
+            <img src={service.image} alt={service.alt} loading="lazy" decoding="async" />
+            <span class="service__shade" aria-hidden="true"></span>
+            <span class="service__top"><span>{service.index} / 04</span><span>{service.tag}</span></span>
+            <span class="service__content"><span class="service__name">{service.name}</span><span class="service__bottom"><span>{service.short}</span><span class="service__circle" aria-hidden="true">↗</span></span></span>
+          </button>
+        ))}
+      </div>
+      <p class="services__footnote"><span>*</span> Jede Behandlung richtet sich nach Fahrzeug, Material und Zustand. <a href="#kontakt">Gemeinsam das Richtige finden ↗</a></p>
+    </section>
+
+    <section class="interlude" aria-label="Unser Qualitätsanspruch">
+      <div class="interlude__image"><img src={photos.detail} alt="Detailaufnahme eines Sportwagens mit präzisen Karosserielinien" loading="lazy" decoding="async" /></div>
+      <div class="interlude__graphic"><span>THE</span><strong>FINISH</strong><span>MATTERS.</span></div>
+      <div class="interlude__meta"><span>REFLECTION / OBSESSION</span><span>NITORA — 003</span></div>
+    </section>
+
+    <section class="finish section-pad" id="finish" aria-labelledby="finishTitle">
+      <div class="section-marker reveal"><span class="marker-dot"></span> 03 / THE FINISH <span class="marker-line"></span> SEE THE DIFFERENCE</div>
+      <div class="finish__heading reveal"><p class="eyebrow">SLIDE TO REVEAL / A VISUAL DEMO</p><h2 id="finishTitle">DER MOMENT,<br/><em>WENN ES<br/>KLICKT.</em></h2><p>Bewege den Regler und spiele mit dem Unterschied zwischen matter und klarer Darstellung. Gute Pflege verändert, wie Licht auf Oberflächen wirkt.</p></div>
+      <div class="comparison reveal" id="comparison" style="--split: 52%;">
+        <img class="comparison__image comparison__before" src={photos.studio} alt="Dunkler Sportwagen: stilisierte, mattere Bilddarstellung" loading="lazy" decoding="async" />
+        <div class="comparison__after"><img class="comparison__image" src={photos.studio} alt="Derselbe Sportwagen: klare Bilddarstellung" loading="lazy" decoding="async" /></div>
+        <span class="comparison__label comparison__label--before">BEFORE / DEMO</span>
+        <span class="comparison__label comparison__label--after">AFTER / DEMO</span>
+        <div class="comparison__divider" aria-hidden="true"><span class="comparison__handle"><span>‹</span><span>›</span></span></div>
+        <input id="comparisonRange" class="comparison__range" type="range" min="0" max="100" value="52" step="1" aria-label="Visuellen Vorher-nachher-Vergleich steuern" />
+        <div class="comparison__bottom"><span>MATTE OPTIK</span><span>DRAG TO REVEAL ↔</span><span>KLARES FINISH</span></div>
+      </div>
+      <div class="finish__disclaimer"><span class="symbol-asterisk">✳</span><p>Die Darstellung ist eine <strong>visuelle Simulation mit demselben Foto</strong> und zeigt keine dokumentierte Kundenaufbereitung. Echte Vorher-nachher-Arbeiten können hier später eingebunden werden.</p></div>
+    </section>
+
+    <section class="process section-pad" id="ablauf" aria-labelledby="processTitle">
+      <div class="section-marker reveal"><span class="marker-dot"></span> 04 / DER ABLAUF <span class="marker-line"></span> NO SHORTCUTS</div>
+      <div class="process__header reveal"><p class="eyebrow">THE WAY WE WORK</p><h2 id="processTitle">KEIN ZUFALL.<br/><em>SYSTEM.</em></h2><p>Ein gutes Finish beginnt lange vor dem letzten Handgriff. Deshalb denken wir den Prozess vom Fahrzeug aus.</p></div>
+      <div class="process__steps">
+        <div class="process__step reveal"><span class="process__number">01</span><div><span class="process__english">ASSESS</span><h3>ANSEHEN.</h3><p>Zustand, Wünsche und Material verstehen. Erst dann wird entschieden, was sinnvoll ist.</p></div><span class="process__arrow" aria-hidden="true">↗</span></div>
+        <div class="process__step reveal"><span class="process__number">02</span><div><span class="process__english">PREPARE</span><h3>VORBEREITEN.</h3><p>Gründlich und kontrolliert arbeiten. Die Basis entscheidet über den späteren Eindruck.</p></div><span class="process__arrow" aria-hidden="true">↗</span></div>
+        <div class="process__step reveal"><span class="process__number">03</span><div><span class="process__english">REFINE</span><h3>VERFEINERN.</h3><p>Die Details zusammenbringen, Oberflächen finalisieren und das Ergebnis bewusst prüfen.</p></div><span class="process__arrow" aria-hidden="true">↗</span></div>
+      </div>
+    </section>
+
+    <section class="gallery section-pad" id="galerie">
+      <div class="section-marker reveal"><span class="marker-dot"></span> 05 / VISUAL NOTES <span class="marker-line"></span> THE DETAILS FILE</div>
+      <div class="gallery__heading reveal"><h2>THE<br/><em>OBSESSION.</em></h2><p>Eine kleine visuelle Moodboard-Auswahl. Hier bekommen später echte NITORA-Projekte ihren Platz.</p></div>
+      <div class="gallery__rail">
+        <button class="gallery__item gallery__item--a" type="button" data-lightbox={photos.foam} data-caption="FOAM / EXTERIOR"><img src={photos.foam} alt="Schaumbedeckte Front eines dunklen Fahrzeugs" loading="lazy"/><span>01 / WASH <span>↗</span></span></button>
+        <button class="gallery__item gallery__item--b" type="button" data-lightbox={photos.paint} data-caption="LINES / PAINTWORK"><img src={photos.paint} alt="Nahaufnahme eines dunklen Lackfinishs" loading="lazy"/><span>02 / PAINT <span>↗</span></span></button>
+        <button class="gallery__item gallery__item--c" type="button" data-lightbox={photos.street} data-caption="REFLECTION / CAR CULTURE"><img src={photos.street} alt="Schwarzer Wagen mit markanter Fahrzeugfront" loading="lazy"/><span>03 / REFLECTION <span>↗</span></span></button>
+      </div>
+      <p class="gallery__note">VISUAL REFERENCES / UNSPLASH — NO CLIENT PROJECTS SHOWN.</p>
+    </section>
+
+    <section class="contact section-pad" id="kontakt" aria-labelledby="contactTitle">
+      <div class="contact__glow" aria-hidden="true"></div>
+      <div class="section-marker reveal"><span class="marker-dot"></span> LET'S TALK / NITORA <span class="marker-line"></span> MAKE IT SHINE</div>
+      <div class="contact__top reveal"><p class="eyebrow">YOUR CAR. OUR FOCUS.</p><h2 id="contactTitle">BEREIT FÜR<br/><em>DEN<br/>UNTERSCHIED?</em></h2><p>Erzähl uns, was dein Auto braucht. Wir finden gemeinsam heraus, welche Aufbereitung dazu passt.</p></div>
+      <div class="contact__layout">
+        <form class="inquiry reveal" id="inquiryForm" name="nitora-anfrage" method="POST" action="/danke/" data-netlify="true" netlify-honeypot="bot-field">
+          <input type="hidden" name="form-name" value="nitora-anfrage" />
+          <p class="sr-only"><label>Bitte nicht ausfüllen: <input name="bot-field" /></label></p>
+          <div class="inquiry__head"><span>01 — DEINE ANFRAGE</span><span>KEINE PFLICHT ZUR BUCHUNG</span></div>
+          <div class="inquiry__fields">
+            <label>DEIN NAME <span>*</span><input name="name" autocomplete="name" required maxlength="100" placeholder="Wie dürfen wir dich nennen?" /></label>
+            <label>E-MAIL-ADRESSE <span>*</span><input type="email" name="email" autocomplete="email" required maxlength="200" placeholder="name@beispiel.at" /></label>
+            <label>INTERESSE <span>*</span><select name="leistung" required><option value="" disabled selected>Leistung auswählen</option>{services.map((s) => <option value={s.name}>{s.name}</option>)}<option value="Noch unsicher">Ich bin noch unsicher</option></select></label>
+            <label>FAHRZEUG <span class="optional">OPTIONAL</span><input name="fahrzeug" maxlength="150" placeholder="Marke / Modell" /></label>
+            <label class="inquiry__full">DEINE NACHRICHT <span class="optional">OPTIONAL</span><textarea name="nachricht" rows="3" maxlength="2000" placeholder="Was dürfen wir für dich tun?"></textarea></label>
+          </div>
+          <label class="inquiry__privacy"><input type="checkbox" required name="datenschutz" value="zugestimmt" /><span>Ich habe die <a href="/datenschutz/" target="_blank" rel="noopener">Datenschutzhinweise</a> gelesen und bin mit der Verarbeitung meiner Angaben zur Beantwortung meiner Anfrage einverstanden. <span class="required">*</span></span></label>
+          <div class="inquiry__actions"><button class="submit-button" type="submit">ANFRAGE ABSENDEN <span aria-hidden="true">↗</span></button><button id="copyInquiry" class="copy-button" type="button">ODER TEXT KOPIEREN <span aria-hidden="true">↗</span></button></div>
+          <p id="formStatus" class="form-status" role="status" aria-live="polite">Formularversand ist für Netlify-Hosting vorbereitet. Lokal kannst du die Anfrage als Text kopieren.</p>
+        </form>
+        <div class="contact__aside reveal"><img src="/assets/nitora-mark.png" width="92" height="107" alt="" /><p>GOOD WORK<br/>IS IN THE<br/><em>DETAILS.</em></p><div class="contact__aside-bottom"><span>STAY PRECISE.<br/>STAY NITORA.</span><span>↗</span></div></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer"><div class="footer__top"><a class="footer__brand" href="#top">NITORA<span>.</span></a><span>DETAILING STUDIO / BEYOND CLEAN</span></div><div class="footer__bottom"><span>© {new Date().getFullYear()} NITORA — DETAILING STUDIO</span><div><a href="/impressum/">IMPRESSUM</a><a href="/datenschutz/">DATENSCHUTZ</a><a href="#top">BACK TO TOP ↑</a></div></div></footer>
+
+  <dialog class="service-dialog" id="serviceDialog" aria-labelledby="serviceDialogTitle"><button class="dialog-close" type="button" data-close-dialog aria-label="Dialog schließen">×</button><p class="eyebrow" id="serviceDialogTag"></p><h2 id="serviceDialogTitle"></h2><p id="serviceDialogText"></p><a href="#kontakt" id="serviceDialogLink" class="dialog-link">UNVERBINDLICH ANFRAGEN ↗</a><span class="service-dialog__index" id="serviceDialogIndex"></span></dialog>
+  <dialog class="lightbox" id="lightbox" aria-label="Bildvorschau"><button class="dialog-close" type="button" data-close-dialog aria-label="Vorschau schließen">×</button><img id="lightboxImage" src="" alt="Vergrößerte Bildansicht"/><span id="lightboxCaption"></span></dialog>
+
+  <script>
+    import { services } from '../data/site';
+    import '../scripts/site.js';
+    // Daten an den Dialog-Controller übergeben (ohne Server/API):
+    (window as Window & { nitoraServices?: unknown[] }).nitoraServices = services.map(({ index, tag, name, description }) => ({ index, tag, name, description }));
+  </script>
+</BaseLayout>

@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1100" viewBox="0 0 1920 1100" role="img" aria-label="Stilisierte Silhouette eines Sportwagens im dunklen Studio">
+<defs>
+ <radialGradient id="light"><stop stop-color="#5b3974" stop-opacity=".58"/><stop offset=".48" stop-color="#21182d" stop-opacity=".25"/><stop offset="1" stop-color="#07070a" stop-opacity="0"/></radialGradient>
+ <linearGradient id="body" x2="0" y2="1"><stop stop-color="#393b45"/><stop offset=".21" stop-color="#101116"/><stop offset=".54" stop-color="#17131e"/><stop offset=".85" stop-color="#050509"/><stop offset="1" stop-color="#1e1724"/></linearGradient>
+ <linearGradient id="glass" x2="0" y2="1"><stop stop-color="#11121b"/><stop offset=".48" stop-color="#030509"/><stop offset="1" stop-color="#282431"/></linearGradient>
+ <linearGradient id="shine"><stop stop-color="#d9cdf2" stop-opacity="0"/><stop offset=".5" stop-color="#ccbded" stop-opacity=".5"/><stop offset="1" stop-color="#c9b6ed" stop-opacity="0"/></linearGradient>
+ <linearGradient id="glassline" x2="1" y2="1"><stop stop-color="#b2a7cb" stop-opacity=".65"/><stop offset="1" stop-color="#837195" stop-opacity="0"/></linearGradient>
+ <filter id="glow"><feGaussianBlur stdDeviation="19"/></filter><filter id="soft"><feGaussianBlur stdDeviation="9"/></filter>
+</defs>
+<rect width="1920" height="1100" fill="#08070b"/>
+<ellipse cx="960" cy="460" rx="1000" ry="650" fill="url(#light)"/>
+<path d="M0 800 H1920" stroke="#7a668e" opacity=".21"/>
+<ellipse cx="960" cy="904" rx="785" ry="40" fill="#503e60" opacity=".35" filter="url(#glow)"/>
+<ellipse cx="960" cy="970" rx="550" ry="75" fill="#8c6da9" opacity=".10" filter="url(#glow)"/>
+<!-- vehicle silhouette -->
+<path d="M196 824 Q213 710 425 657 L614 603 L713 459 Q741 418 826 411 L1095 411 Q1184 415 1213 457 L1310 605 L1517 657 Q1689 710 1725 828 L1691 908 L229 908Z" fill="url(#body)" stroke="#68616f" stroke-width="3"/>
+<path d="M644 597 742 461 Q772 443 841 442 L1084 442 Q1152 443 1178 468 L1276 597Z" fill="url(#glass)" stroke="#46414d" stroke-width="2"/>
+<path d="M700 586 754 470 848 457" fill="none" stroke="url(#glassline)" stroke-width="6" opacity=".5"/>
+<path d="M1218 592 1163 470 1074 457" fill="none" stroke="url(#glassline)" stroke-width="6" opacity=".42"/>
+<path d="M637 614 Q964 580 1282 614" stroke="#9e87ba" stroke-opacity=".28" stroke-width="3" fill="none"/>
+<path d="M488 651 Q960 592 1431 653" stroke="url(#shine)" stroke-width="14" opacity=".4" fill="none"/>
+<path d="M624 661 786 705 1134 705 1290 661" stroke="#8d789a" stroke-opacity=".2" stroke-width="3" fill="none"/>
+<path d="M227 824 Q541 786 681 794 L779 865 1129 865 1236 794 Q1530 787 1721 824" stroke="#9b879e" stroke-opacity=".32" stroke-width="3" fill="none"/>
+<path d="M284 731 Q383 714 639 759 L715 800 Q578 797 347 780Z" fill="#c4b3e5" opacity=".24" filter="url(#soft)"/>
+<path d="M1636 731 Q1537 714 1281 759 L1205 800 Q1342 797 1573 780Z" fill="#c4b3e5" opacity=".24" filter="url(#soft)"/>
+<path d="M286 735 Q414 716 615 754 L687 789 Q526 786 338 768Z" fill="#c3b2dc" opacity=".8"/>
+<path d="M1634 735 Q1506 716 1305 754 L1233 789 Q1394 786 1582 768Z" fill="#c3b2dc" opacity=".8"/>
+<path d="M306 747 Q409 736 601 762 L647 782 Q490 778 341 761Z" fill="#f0e8fc" opacity=".64"/>
+<path d="M1614 747 Q1511 736 1319 762 L1273 782 Q1430 778 1579 761Z" fill="#f0e8fc" opacity=".64"/>
+<path d="M793 780 L1127 780 1178 875 744 875Z" fill="#08070a" stroke="#35313d" stroke-width="2"/>
+<path d="M821 807 H1099 M797 831 H1123 M787 853 H1133" stroke="#554e60" stroke-opacity=".54" stroke-width="3"/>
+<path d="M244 864 H408 M1512 864 H1676" stroke="#48434e" stroke-width="10"/>
+<path d="M0 1100 V1017 Q940 955 1920 1017 V1100" fill="#0b0a10" opacity=".72"/>
+</svg>
