@@ -219,4 +219,40 @@ dialog{color:#fff;border:1px solid rgba(255,255,255,.25);padding:0;max-width:cal
   .services__footnote{font-size:11px}
   .mobile-nav__bottom{font-size:11px}
 }
+/* PROCESS / READABLE BODY COPY
+   Make the actual descriptions legible, not just the headlines and micro labels. */
+.process__header>p:last-child{
+  font-size:clamp(17px,2.1vw,21px);
+  line-height:1.55;
+  font-weight:400;
+  color:#e1dce5;
+  max-width:440px;
+}
+.process__step p{
+  font-size:clamp(17px,1.9vw,20px);
+  line-height:1.55;
+  font-weight:400;
+  color:#d5cfd9;
+  max-width:480px;
+}
+@media(min-width:900px){
+  .process__header{
+    grid-template-columns:minmax(0,1fr) minmax(270px,390px);
+  }
+  .process__header>p:last-child{
+    font-size:clamp(19px,1.35vw,22px);
+    max-width:390px;
+  }
+  .process__step p{
+    font-size:clamp(18px,1.25vw,21px);
+    max-width:480px;
+  }
+  .process__step>div{
+    grid-template-columns:minmax(0,1.2fr) minmax(260px,.85fr);
+  }
+}
+@media(max-width:480px){
+  .process__header>p:last-child{font-size:17px}
+  .process__step p{font-size:17px}
+}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}.js .reveal{opacity:1;transform:none}}
