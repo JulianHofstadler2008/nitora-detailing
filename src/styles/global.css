@@ -49,4 +49,60 @@ dialog{color:#fff;border:1px solid rgba(255,255,255,.25);padding:0;max-width:cal
 @media(min-width:900px){.site-header{height:88px}.brand img{width:30px;height:36px}.brand__name{font-size:19px}.desktop-nav{display:flex;gap:clamp(20px,2.7vw,44px);align-items:center;color:#d6d2d9}.desktop-nav a{position:relative;font-size:10px;letter-spacing:.13em;transition:color .2s}.desktop-nav a::after{content:"";height:1px;width:0;background:var(--purple-soft);position:absolute;bottom:-8px;left:0;transition:width .3s}.desktop-nav a:hover{color:#fff}.desktop-nav a:hover::after{width:100%}.header-contact{border:1px solid rgba(255,255,255,.5);padding:13px 18px;display:flex;align-items:center;gap:22px;font-size:10px;letter-spacing:.09em;transition:background .2s,border-color .2s}.header-contact:hover{background:var(--purple);border-color:var(--purple);color:#100a17}.arrow-north{font-size:20px;line-height:1}.menu-toggle{display:none}.hero{min-height:760px}.hero__topline{top:128px}.hero__content{padding-bottom:118px}.hero h1{font-size:clamp(100px,13.4vw,245px)}.hero__desktop{display:inline}.hero__mobile{display:none}.hero__bottom{margin-top:26px}.hero__footer{bottom:40px}.hero__car{object-position:50% 48%}.hero__car--raw{-webkit-mask-image:radial-gradient(ellipse 330px 275px at var(--px) var(--py),#000 5%,rgba(0,0,0,.6) 47%,transparent 100%);mask-image:radial-gradient(ellipse 330px 275px at var(--px) var(--py),#000 5%,rgba(0,0,0,.6) 47%,transparent 100%)}.manifesto__grid{display:grid;grid-template-columns:25% 1fr;gap:45px;align-items:start}.manifesto__aside{display:block}.manifesto__aside>span{display:block;text-align:left;margin-top:28px}.manifesto__headline{font-size:clamp(60px,7.9vw,145px)}.manifesto__description{margin-top:55px}.services__heading,.process__header,.gallery__heading,.finish__heading{display:flex;align-items:flex-end;justify-content:space-between;gap:45px}.services__heading>p,.gallery__heading>p,.process__header>p:last-child,.finish__heading>p:last-child{margin-bottom:8px;max-width:330px}.finish__heading{flex-wrap:wrap}.finish__heading>.eyebrow{flex-basis:100%;margin:0}.finish__heading>p:last-child{max-width:360px}.services__heading .eyebrow{margin:0}.services__heading h2{font-size:clamp(70px,8vw,170px)}.service__name{font-size:clamp(34px,10.3cqw,110px)}.process__step{grid-template-columns:150px 1fr 45px;padding:32px 0}.process__step>div{display:grid;grid-template-columns:1fr 1.1fr;grid-template-rows:auto auto;align-items:center;column-gap:30px}.process__english{grid-column:1/-1}.process__step h3{grid-column:1;grid-row:2;font-size:clamp(67px,7.1vw,112px)}.process__step p{grid-column:2;grid-row:2;margin-top:0}.process__number{font-size:40px}.process__arrow{font-size:30px}.contact__layout{grid-template-columns:minmax(0,1.45fr) minmax(240px,.72fr);gap:20px}.contact__aside{min-height:100%}.contact__aside>p{font-size:clamp(48px,6vw,96px)}.footer__brand{font-size:clamp(130px,21vw,330px)}}
 @media(min-width:1240px){.section-pad{padding-top:155px;padding-bottom:150px}.manifesto{min-height:880px}.manifesto__grid{padding:155px 0}.services__grid{gap:18px}.service{height:650px}.service:nth-child(2){margin-top:105px;margin-bottom:-105px}.service:nth-child(4){margin-top:95px;margin-bottom:-95px}.services__grid{padding-bottom:130px}.service__name{font-size:clamp(34px,10.3cqw,110px)}.services__heading{padding:100px 0 75px}.interlude{height:65vw}.comparison{height:680px}.gallery__item,.gallery__item--a{height:590px;aspect-ratio:auto}.contact__top{padding:110px 0 70px}.inquiry{padding:45px 50px}.contact__aside{padding:45px}.contact__aside>p{font-size:clamp(60px,6.5vw,120px)}}
 @media(max-width:380px){.hero h1{font-size:clamp(67px,14vw,80px)}.hero__content{padding-bottom:94px}.hero__bottom p{font-size:11px;max-width:205px}.round-cta{min-width:70px;width:70px;height:70px}.round-cta__arrow{font-size:35px}.service__name{font-size:52px}.comparison__bottom{font-size:7px}}
+/* PROCESS TYPE / CALMER EDITORIAL
+   Less condensed, less heavy than Impact; preserve the automotive character. */
+.process__header h2,
+.process__step h3{
+  font-family:'Barlow Semi Condensed','Arial Narrow',Arial,sans-serif;
+  font-stretch:normal;
+  letter-spacing:-.012em;
+}
+.process__header h2{
+  font-size:clamp(45px,9vw,126px);
+  font-weight:700;
+  line-height:.97;
+}
+.process__step h3{
+  font-size:clamp(28px,7vw,68px);
+  font-weight:600;
+  line-height:1.08;
+}
+.process__number{
+  font-family:'Barlow Semi Condensed','Arial Narrow',Arial,sans-serif;
+  font-weight:600;
+}
+@media(min-width:900px){
+  /* The kicker, headline and description get explicit columns:
+     this prevents the headline overflowing the viewport. */
+  .process__header{
+    display:grid;
+    grid-template-columns:minmax(0,1fr) minmax(210px,310px);
+    column-gap:clamp(28px,4vw,70px);
+    row-gap:22px;
+    align-items:end;
+  }
+  .process__header>.eyebrow{grid-column:1/-1;margin:0}
+  .process__header h2{
+    grid-column:1;
+    font-size:clamp(60px,6.7vw,107px);
+    margin:0;
+    min-width:0;
+  }
+  .process__header>p:last-child{
+    grid-column:2;
+    margin:0 0 7px;
+    max-width:310px;
+  }
+  .process__step>div{
+    grid-template-columns:minmax(0,1.3fr) minmax(225px,.8fr);
+    column-gap:28px;
+  }
+  .process__step h3{font-size:clamp(40px,4.55vw,66px)}
+}
+@media(max-width:380px){
+  .process__step{grid-template-columns:37px minmax(0,1fr) 18px;gap:8px}
+  .process__step h3{font-size:clamp(27px,7vw,30px)}
+  .process__number{font-size:27px}
+  .process__arrow{font-size:18px}
+}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}.js .reveal{opacity:1;transform:none}}
